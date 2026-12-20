@@ -17,7 +17,7 @@ nav,footer div{display:flex;align-items:center;gap:30px;height:76px;font-size:15
 nav a{color:inherit}
 nav a:first-child{margin-right:auto;font-size:21px;font-weight:750;letter-spacing:-.6px}
 nav a:first-child:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#118679;margin-right:10px}
-main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:7%;padding:58px 0 80px}
+main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:6%;padding:58px 0 80px}
 aside{align-self:start;position:sticky;top:36px;font-size:14px}
 img{display:block;border:1px solid #dee8e6;padding:5px;border-radius:50%;background:#e1efec}
 strong{display:block;font-size:26px;margin-top:12px}
@@ -41,20 +41,6 @@ section p{margin-top:5px;font-size:15px;color:#43565c}
 .post time{margin-left:14px}
 footer{border-top:1px solid #e2e9e8}
 footer div{justify-content:space-between;font-size:14px}
-@media(max-width:780px){
-main{display:block;padding:26px 0 48px}
-aside{position:static;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid #e2e9e8}
-img{float:left;width:78px;height:78px;margin-right:16px}
-strong{margin:0;font-size:22px}
-aside p{margin-bottom:12px}
-aside a{display:inline-block;margin-right:10px}
-nav{gap:16px;height:62px;font-size:14px}
-nav a:first-child{font-size:18px}
-section{grid-template-columns:60px 1fr;gap:12px}
-small{display:block;margin:3px 0}
-time{font-size:12px}
-.post time{float:none;display:block;margin:0}
-}
 .education{margin-top:24px;padding:16px 12px;border:1px solid #bcdedd;border-radius:19px;background:linear-gradient(135deg,#e5f1f0,#f2f6f5 55%,#fbf5ec)}
 .education h2{margin:0 4px 12px;border:0;padding:0;color:#077b7e;text-transform:uppercase;letter-spacing:1.7px;font-size:13px}
 .education ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
@@ -62,11 +48,48 @@ time{font-size:12px}
 .education b{display:block;font-size:14px;color:#202f3b;margin-bottom:2px}
 .seal{flex:none;width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px #dce3e5;background:white;display:grid;place-items:center}
 .xmu:before{content:"";width:36px;height:36px;background:url("xmu.png") left center/auto 36px no-repeat;border-radius:50%}
-.umef{font:bold 10px Georgia;color:#ad1b36;outline:1px solid #ad1b36;outline-offset:-5px}
-@media(min-width:781px){main{grid-template-columns:248px minmax(0,1fr);gap:6%}}
-@media(max-width:780px){.education{margin-top:14px;clear:both}.education ol{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}}
 @media(max-height:620px){aside{position:static}}
 
+.umef{background:white url('umef.jpg') center/contain no-repeat}
+@media(max-width:900px){
+main{width:94%;grid-template-columns:clamp(184px,30%,244px) minmax(0,1fr);gap:4%;padding:28px 0 48px}
+aside{font-size:13px;overflow-wrap:anywhere}
+aside>img{width:112px;height:112px}
+.education{padding:12px 7px}
+.education li{padding:10px 6px;gap:6px}
+section{grid-template-columns:56px 1fr;gap:12px}
+small{display:block;margin:3px 0}
+time{font-size:12px}
+.post time{float:none;display:block;margin:0}
+}
+@media(max-width:650px){
+main{grid-template-columns:32% minmax(0,1fr)}
+aside{position:static}
+aside>img{width:min(94px,100%);height:auto}
+aside a{line-height:1.6;margin-top:8px}
+.education li{flex-direction:column;text-align:center}
+.education h2{margin:0 0 10px;text-align:center;font-size:11px;letter-spacing:1px}
+.education{padding:10px 4px;border-radius:14px}
+nav{gap:14px;height:60px;font-size:14px}
+nav a:first-child{font-size:17px}
+article,section p{font-size:14px}
+h1{font-size:clamp(21px,5vw,28px)}
+h2{font-size:17px;margin-top:24px}
+h2 a{font-size:12px}
+section{display:block;padding:16px 0}
+section svg{float:left;width:44px;margin:3px 9px 4px 0}
+section p{clear:both}
+h3{font-size:16px}
+time{float:none;display:block;line-height:1.4}
+}
+@media(max-width:420px){
+section svg{display:none}
+.education li{font-size:11px;padding:9px 3px}
+.education b{font-size:12px}
+.education h2{letter-spacing:.5px}
+aside a[href^="mailto"]{font-size:0}
+aside a[href^="mailto"]:after{content:"联系我 ↗";font-size:13px}
+}
 </style>
 </head>
 <body id="top">
@@ -82,7 +105,7 @@ time{font-size:12px}
 <h2 lang="en">Education</h2>
 <ol>
 <li><i class="seal xmu" aria-hidden="true"></i><div><b>厦门大学</b>软件工程本科<br>2001.09 – 2005.07</div></li>
-<li><i class="seal umef" aria-hidden="true">UMEF</i><div><b>Swiss UMEF</b>应用人工智能理学硕士<br>2024.12 – 2026.09</div></li>
+<li><i class="seal umef" aria-hidden="true"></i><div><b>Swiss UMEF</b>应用人工智能理学硕士<br>2024.12 – 2026.09</div></li>
 </ol>
 </div>
 </aside>
