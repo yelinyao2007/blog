@@ -7,89 +7,92 @@
 <meta name="description" content="我是 Lynn。这里记录我在 AI 影像创作、机器人导航与日常应用中的实验，以及关于 AI 治理和软件交付的文章。">
 <style>
 *{box-sizing:border-box}
-:root{--paper:#fcfaf4;--ink:#192f30;--faded:#566763;--line:#d8dbd1;--accent:#b84624}
-body{margin:auto;width:min(1060px,90%);background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
-a{color:inherit;text-decoration:none}
-a:hover,a:focus-visible{color:var(--accent)}
-nav,footer,h2,.post,.project,.school,.links{display:flex;align-items:center}
-nav,footer{gap:32px;font-size:14px;padding:24px 0}
-nav{border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font:bold 23px Georgia;letter-spacing:-.8px;margin-right:auto}
-.brand svg{width:28px;color:var(--accent)}
-main{display:grid;grid-template-columns:24% minmax(0,1fr);gap:7%;padding:54px 0 72px}
-aside{align-self:start;position:sticky;top:25px}
-h1,h2,p{margin:0}
-h1{font:normal clamp(38px,4.7vw,60px)/1.1 Georgia;letter-spacing:-.06em;margin:0 0 10px}
-aside p{font-size:14px;color:var(--faded)}
-.links{gap:18px;margin:19px 0 42px;font:16px Georgia}
-.links a:after,.project b:after{content:" ↗";font:14px system-ui;color:var(--accent)}
-h2{font:normal 32px Georgia;letter-spacing:-1px;margin:44px 0 4px;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
-h2 a,h2 span{font:14px system-ui;letter-spacing:0;color:var(--faded);margin-left:auto}
-aside h2{font-size:24px;margin:0}
-.school{gap:12px;padding:19px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--faded)}
-.school b{display:block;color:var(--ink);font-size:15px}
-.seal{width:46px;height:46px;flex:none;border-radius:50%;background:white url(xmu.png) left center/auto 100% no-repeat}
+:root{--ink:#202d38;--muted:#576983;--accent:#007c80;--bg:#fafaf8;--card:#fff;--line:#dce3e5;--tint:#e5f1f0;--warm:#faf3e9}
+:root.dark{--ink:#f1f5f5;--muted:#b5c4cf;--accent:#67dad2;--bg:#12191f;--card:#1b242d;--line:#354651;--tint:#163437;--warm:#322b29}
+body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--accent)}
+nav,.actions,.school,.project,h2,.post,footer{display:flex;align-items:center}
+header{border-bottom:1px solid var(--line)}
+nav{height:54px;gap:36px;max-width:1300px;padding:0 3.5%;margin:auto;font-weight:600}
+nav a{border-bottom:2px solid transparent;line-height:30px}
+nav a:first-child{font:bold 17px Georgia;margin-right:32px}
+nav a:nth-child(2){border-color:var(--accent)}
+button{background:none;color:inherit;border:none;font-size:21px;cursor:pointer}
+main,footer{width:min(1040px,92%);margin:40px auto}
+.hero{display:grid;grid-template-columns:18.5% minmax(0,1fr) 29.7%;gap:3%;padding:clamp(24px,3.4vw,40px);border:1px solid var(--line);border-radius:30px;background:radial-gradient(ellipse 46% 110% at 10% 7%,var(--tint),transparent 78%),radial-gradient(ellipse 34% 75% at 94% 98%,var(--warm),transparent 86%),var(--card);box-shadow:0 22px 60px #243d4215;align-items:center}
+figure{margin:0;min-width:0}
+.photo{position:relative;width:92%;aspect-ratio: .79;margin:10px 0 22px;isolation:isolate}
+.photo:before,.photo img{position:absolute;inset:0;width:100%;height:100%;border-radius:22px}
+.photo:before{content:"";background:url(lynn.jpg) center 23%/cover;transform:translate(12%,-7%) rotate(5deg);z-index:-1}
+.photo .frame{position:absolute;inset:0;border-radius:22px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 16px 26px #1f333844}
+.frame img{width:186%;height:auto;transform:translate(-14%,-24%)}figcaption{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+figcaption b{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:4px}
+figcaption b:before{content:"";width:9px;height:9px;border-radius:50%;background:#30af88;box-shadow:0 0 0 4px #30af8822}
+.label{font:bold 13px/1.5 system-ui;color:var(--accent);letter-spacing:1.6px}
+h1{font:bold clamp(40px,4.6vw,52px)/1.13 Georgia;margin:8px 0 12px;letter-spacing:-1.4px}
+p{margin:0 0 15px}
+.detail{font-size:14px;color:var(--muted);line-height:1.8}
+.detail b{color:var(--accent);font-weight:600}
+.actions{gap:9px;margin-top:20px}
+.actions a{flex:1;border:1px solid var(--line);border-radius:30px;text-align:center;line-height:40px;font-size:13px;font-weight:650}
+.actions a:hover{border-color:var(--accent)}
+aside{padding:20px;border-radius:21px;border:1px solid #78bdbc66;background:linear-gradient(145deg,var(--tint),transparent);align-self:stretch;display:flex;flex-direction:column;gap:11px;justify-content:center}
+.school{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 62%,transparent);border-radius:15px;padding:12px;gap:12px;font-size:12px;line-height:1.5;color:var(--muted)}
+.school b{display:block;font-size:14px;color:var(--ink);line-height:1.35;margin-bottom:3px}
+.seal{width:44px;height:44px;border-radius:50%;background:white url(xmu.png) left center/auto 100% no-repeat;flex:none;border:3px solid white;box-shadow:0 0 0 1px #dbe3e5}
 .umef{background-image:url(umef.jpg)}
-time,.dates{display:block;font:12px/1.8 Consolas,monospace;color:var(--faded);white-space:nowrap}
-
-.intro{margin:0 0 10px;font-size:clamp(23px,2.35vw,32px);letter-spacing:-.04em;line-height:1.45}
-.intro em{font:italic 1.18em Georgia;color:var(--accent)}
-article p{color:var(--faded);line-height:1.95}
-article p a{color:var(--ink);border-bottom:1px solid var(--accent)}
-.project,.post{padding:18px 0;gap:16px;border-bottom:1px solid var(--line)}
-.project svg{width:54px;flex:none;color:var(--ink)}
-.project b{font-size:17px}
-.project small{display:block;font-size:14px;color:var(--faded)}
-.project time,.post time{margin-left:auto}
-.project:hover svg{color:var(--accent)}
-footer{border-top:1px solid var(--line);justify-content:space-between;color:var(--faded)}
-@media(max-width:960px){
-body{width:92%}main{gap:5%;grid-template-columns:28% minmax(0,1fr);padding:36px 0}
-.school{gap:8px;font-size:12px}.seal{width:36px;height:36px}
-h2{font-size:26px;margin-top:32px}
-.project{gap:10px}.project svg{width:42px}
+.dell{background:white;color:#0679b6;display:grid;place-items:center;font:bold 13px Arial;letter-spacing:-1px;outline:2px solid;outline-offset:-5px}
+.dates,time{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.work{margin:52px 4% 0}
+h2{font: bold 28px Georgia;margin:42px 0 4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+h2 a,.project time,.post time{margin-left:auto}
+h2 a{font:14px system-ui;color:var(--accent)}
+.project,.post{gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.project svg{width:48px;color:var(--accent);flex:none}
+.project small{display:block;color:var(--muted);font-size:14px}
+time{white-space:nowrap;font-size:13px}
+footer{justify-content:space-between;color:var(--muted);font-size:13px}
+@media(max-width:1000px){aside{padding:12px}.school{padding:9px;gap:7px}.seal{width:36px;height:36px}.dell{font-size:11px}.label{font-size:12px;letter-spacing:1px}.hero{grid-template-columns:18% minmax(0,1fr) 31%;gap:2.5%}}
+@media(max-width:860px){
+.hero{grid-template-columns:26% minmax(0,1fr);gap:24px}
+aside{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
+aside .label{grid-column:1/-1}
+.school{flex-direction:column;align-items:start}
+nav{gap:22px}nav a:first-child{margin-right:auto}
 }
-@media(max-width:760px){
-body{font-size:15px}.school{align-items:start;flex-direction:column}
-.project time{display:none}.post{display:block}.post time,.dates{margin-top:4px}
-aside h2 span{display:none}.links{gap:10px;font-size:14px}
-h1{font-size:34px}aside p{font-size:13px}
+@media(max-width:590px){
+nav{gap:12px;font-size:12px;overflow:auto;padding:0 3%;white-space:nowrap}nav a:first-child{font-size:14px}button{padding:0}
+main{margin-top:18px}.hero{padding:18px;gap:18px 14px;border-radius:20px;grid-template-columns:33% minmax(0,1fr);align-items:start}
+.photo{margin:10px 0 13px}.photo .frame,.photo:before{border-radius:12px}
+figcaption b{font-size:11px}figcaption a{display:none}
+article{display:contents}.intro{grid-column:2;align-self:center}h1{font-size:30px;margin:5px 0}.intro p{font-size:13px;line-height:1.6;margin:0}
+.detail,.actions{grid-column:1/-1;margin:0}.detail{font-size:13px}
+.actions a{font-size:12px;line-height:34px}
+aside{grid-template-columns:1fr;padding:12px}.school{flex-direction:row;align-items:center;gap:12px}
+.work{margin:30px 2%}.project,.post{gap:8px}.project svg{width:35px}.project small{font-size:12px}.project time{display:none}
+h2{font-size:23px;margin-top:28px}.post{display:block}.post time{display:block}footer{font-size:11px}
 }
-@media(max-width:575px){
-.role{display:block}.sep{display:none}footer{gap:5px;font-size:11px}.project small{text-wrap:balance}
-nav{gap:14px;padding:16px 0;font-size:13px}.brand{font-size:18px;gap:5px}.brand svg{width:20px}
-main{grid-template-columns:30% minmax(0,1fr);padding:24px 0;gap:5%}
-aside{position:static}h1{font-size:clamp(27px,7vw,36px)}
-.links{flex-direction:column;align-items:start;margin:16px 0 26px}
-aside h2{font-size:19px}.school b{font-size:13px}.school{padding:14px 0}.school time,.dates{white-space:normal;font-size:11px}
-
-.intro{font-size:20px;margin-top:0}body,.project small{font-size:13px}
-.project{display:block;padding:12px 0}.project svg{display:none}.project b{font-size:15px}
-h2{font-size:22px;gap:4px}h2 a{font-size:12px}
-}
-@media(max-height:610px){aside{position:static}}
-@media(max-width:365px){h2{font-size:19px}h2 a{font-size:11px}aside h2{font-size:17px}.school time,.dates{font-size:10px}}
-.portrait{aspect-ratio:1.42;overflow:hidden;border-radius:3px;margin-bottom:20px}
-.portrait img{width:137%;display:block;transform:translate(-9%,-31%)}
-@media(max-width:760px){.portrait{aspect-ratio:1}.portrait img{width:164%;transform:translate(-11%,-30%)}}
-@media(max-height:780px){aside{position:static}}
 </style>
 </head>
 <body id="top">
-<nav aria-label="主导航"><a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path stroke="currentColor" stroke-width="4" transform="rotate(0 16 16)" d="M16 0V32"/><path stroke="currentColor" stroke-width="4" transform="rotate(30 16 16)" d="M16 0V32"/><path stroke="currentColor" stroke-width="4" transform="rotate(60 16 16)" d="M16 0V32"/><path stroke="currentColor" stroke-width="4" transform="rotate(90 16 16)" d="M16 0V32"/><path stroke="currentColor" stroke-width="4" transform="rotate(120 16 16)" d="M16 0V32"/><path stroke="currentColor" stroke-width="4" transform="rotate(150 16 16)" d="M16 0V32"/></svg>Lynn’s Lab</a><a href="#projects">项目</a><a href="#writing">文章</a><a href="mailto:yaoyelin2007@gmail.com">联系</a></nav>
+<header><nav><a href="#top">Lynn Yao</a><a href="#top">Home</a><a href="#projects">Projects</a><a href="blog/">Blog</a><a href="#writing">Writing</a><button aria-label="切换深浅主题" onclick="this.textContent=document.documentElement.classList.toggle('dark')?'☀':'☾'">☾</button></nav></header>
 <main>
-<aside>
-<div class="portrait"><img src="lynn.jpg" alt="Lynn 在富士山前"></div>
-<h1>Lynn Yao</h1>
-<p>AI 应用开发<span class="sep"> · </span><span class="role">影像创作</span></p>
-<div class="links"><a href="https://github.com/yelinyao2007">GitHub</a><a href="mailto:yaoyelin2007@gmail.com" title="yaoyelin2007@gmail.com">Email</a></div>
-<h2>Education<span>教育经历</span></h2>
-<div class="school"><i class="seal"></i><div><b>厦门大学</b>软件工程本科<div class="dates">2001.09 – 2005.07</div></div></div>
-<div class="school"><i class="seal umef"></i><div><b>Swiss UMEF</b>应用人工智能<span class="role">理学硕士</span><div class="dates">2024.12 – 2026.09</div></div></div>
-</aside>
+<div class="hero">
+<figure><div class="photo"><div class="frame"><img src="lynn.jpg" alt="Lynn 在富士山前"></div></div><figcaption><b>AI 工程与培训</b><a href="mailto:yaoyelin2007@gmail.com">yaoyelin2007@gmail.com</a></figcaption></figure>
 <article>
-<div class="intro">你好，我是 <em>Lynn</em>。</div>
-<p>我做 AI 影像工具，也给机器狗写程序。最近，我在用<a href="https://github.com/yelinyao2007/frameforge">帧序工坊</a>试着回答一个问题：同一段剧本，先拆成分镜再生成视频，会比直接交给模型更接近想象中的画面吗？</p>
+<div class="intro"><div class="label">HELLO, I'M</div><h1>Lynn Yao</h1>
+<p>我有 <strong>20 多年软件工程经验</strong>，曾在 <strong>Dell Technologies</strong> 负责 APEX Telemetry 数据采集团队，参与分布式系统设计，排查 Kubernetes 集群中的数据采集故障。</p></div>
+<p class="detail">最近，我用 <b>vLLM</b> 部署 Qwen3-8B，测试 AI 智能体的工具调用，也用 Python 和 FFmpeg 检查机器人视频与深度数据是否同步。</p>
+<p class="detail">我有 <b>5 年以上企业和高校培训经验</b>，曾在 Dell 大学讲授自动驾驶和 SLAM，获评优秀讲师。</p>
+<div class="actions"><a href="https://github.com/yelinyao2007">GitHub ↗</a><a href="mailto:yaoyelin2007@gmail.com">Email ↗</a><a href="projects.html">Portfolio ↗</a></div>
+</article>
+<aside><div class="label">EDUCATION &amp; EXPERIENCE</div>
+<div class="school"><i class="seal"></i><div><b>厦门大学</b>软件工程本科<div class="dates">2001.09 – 2005.07</div></div></div>
+<div class="school"><i class="seal dell">DELL</i><div><b>Dell Technologies</b>Principal Software Engineer<div class="dates">2018.01 – 2026.10</div></div></div>
+<div class="school"><i class="seal umef"></i><div><b>Swiss UMEF</b>应用人工智能理学硕士<div class="dates">2024.12 – 2026.09</div></div></div>
+</aside>
+</div>
+<div class="work">
 <h2 id="projects">Selected Work<a href="projects.html">全部项目 →</a></h2>
 <a class="project" href="https://github.com/yelinyao2007/frameforge"><svg viewBox="0 0 80 60" aria-hidden="true" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M19 26h42v24H19zM19 33h42M19 25l-2-7 41-9 2 7zM27 22l5-8m9 5 5-8M25 33l5-7m8 7 5-7m8 7 5-7"/><path fill="currentColor" d="M37 38v8l7-4z"/></svg><div><b>帧序工坊 FrameForge</b><small>拆解剧本，逐镜调整生成结果。</small></div><time datetime="2026-12">2026.12</time></a>
 <a class="project" href="https://github.com/yelinyao2007/dockprint"><svg viewBox="0 0 80 60" aria-hidden="true" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="14" width="44" height="32" rx="4"/><path d="M30 23v14l11-7z"/><circle cx="55" cy="40" r="12" fill="white"/><path d="m49 40 4 4 8-9"/></svg><div><b>Dockprint</b><small>生成视频指纹，核对发布记录。</small></div><time datetime="2026-11">2026.11</time></a>
@@ -98,7 +101,7 @@ h2{font-size:22px;gap:4px}h2 a{font-size:12px}
 <h2 id="writing">Writing<a href="blog/">全部文章 →</a></h2>
 <a class="post" href="blog/enterprise-ai-governance.html">企业 AI 治理：从试点走向规模化的管理框架<time datetime="2026-05-26">2026.05.26</time></a>
 <a class="post" href="blog/harness-intro.html">一文读懂 Harness：下一代持续交付平台<time datetime="2026-05-05">2026.05.05</time></a>
-</article>
+</div>
 </main>
 <footer>© 2026 Lynn’s Lab<a href="mailto:yaoyelin2007@gmail.com">yaoyelin2007@gmail.com</a><a href="#top">↑</a></footer>
 </body></html>
