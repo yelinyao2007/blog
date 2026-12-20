@@ -55,6 +55,18 @@ small{display:block;margin:3px 0}
 time{font-size:12px}
 .post time{float:none;display:block;margin:0}
 }
+.education{margin-top:24px;padding:16px 12px;border:1px solid #bcdedd;border-radius:19px;background:linear-gradient(135deg,#e5f1f0,#f2f6f5 55%,#fbf5ec)}
+.education h2{margin:0 4px 12px;border:0;padding:0;color:#077b7e;text-transform:uppercase;letter-spacing:1.7px;font-size:13px}
+.education ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.education li{display:flex;align-items:center;gap:10px;padding:12px 10px;border:1px solid #dae5e4;border-radius:14px;background:#ffffff85;font-size:12px;line-height:1.55;color:#52647a;font-variant-numeric:tabular-nums}
+.education b{display:block;font-size:14px;color:#202f3b;margin-bottom:2px}
+.seal{flex:none;width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px #dce3e5;background:white;display:grid;place-items:center}
+.xmu:before{content:"";width:36px;height:36px;background:url("xmu.png") left center/auto 36px no-repeat;border-radius:50%}
+.umef{font:bold 10px Georgia;color:#ad1b36;outline:1px solid #ad1b36;outline-offset:-5px}
+@media(min-width:781px){main{grid-template-columns:248px minmax(0,1fr);gap:6%}}
+@media(max-width:780px){.education{margin-top:14px;clear:both}.education ol{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}}
+@media(max-height:620px){aside{position:static}}
+
 </style>
 </head>
 <body id="top">
@@ -66,6 +78,13 @@ time{font-size:12px}
 <p>AI 应用开发 · 影像创作</p>
 <a href="https://github.com/yelinyao2007">GitHub ↗</a>
 <a href="mailto:yaoyelin2007@gmail.com">yaoyelin2007@gmail.com</a>
+<div class="education" role="region" aria-label="教育经历">
+<h2 lang="en">Education</h2>
+<ol>
+<li><i class="seal xmu" aria-hidden="true"></i><div><b>厦门大学</b>软件工程本科<br>2001.09 – 2005.07</div></li>
+<li><i class="seal umef" aria-hidden="true">UMEF</i><div><b>Swiss UMEF</b>应用人工智能理学硕士<br>2024.12 – 2026.09</div></li>
+</ol>
+</div>
 </aside>
 <article>
 <h1>你好，我是 <span>Lynn</span>。</h1>
