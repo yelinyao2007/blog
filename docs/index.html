@@ -41,7 +41,7 @@ aside{padding:20px;border-radius:21px;border:1px solid #78bdbc66;background:line
 .school b{display:block;font-size:14px;color:var(--ink);line-height:1.35;margin-bottom:3px}
 .seal{width:44px;height:44px;border-radius:50%;background:white url(xmu.png) left center/auto 100% no-repeat;flex:none;border:3px solid white;box-shadow:0 0 0 1px #dbe3e5}
 .umef{background-image:url(umef.jpg)}
-.dell{background:white;color:#0679b6;display:grid;place-items:center;font:bold 13px Arial;letter-spacing:-1px;outline:2px solid;outline-offset:-5px}
+.dell{background:white url(dell.svg) center/96% auto no-repeat}
 .dates,time{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .work{margin:52px 4% 0}
 h2{font: bold 28px Georgia;margin:42px 0 4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -52,7 +52,7 @@ h2 a{font:14px system-ui;color:var(--accent)}
 .project small{display:block;color:var(--muted);font-size:14px}
 time{white-space:nowrap;font-size:13px}
 footer{justify-content:space-between;color:var(--muted);font-size:13px}
-@media(max-width:1000px){aside{padding:12px}.school{padding:9px;gap:7px}.seal{width:36px;height:36px}.dell{font-size:11px}.label{font-size:12px;letter-spacing:1px}.hero{grid-template-columns:18% minmax(0,1fr) 31%;gap:2.5%}}
+@media(max-width:1000px){aside{padding:12px}.school{padding:9px;gap:7px}.seal{width:36px;height:36px}.label{font-size:12px;letter-spacing:1px}.hero{grid-template-columns:18% minmax(0,1fr) 31%;gap:2.5%}}
 @media(max-width:860px){
 .hero{grid-template-columns:26% minmax(0,1fr);gap:24px}
 aside{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
@@ -88,7 +88,7 @@ h2{font-size:23px;margin-top:28px}.post{display:block}.post time{display:block}f
 </article>
 <aside><div class="label">EDUCATION &amp; EXPERIENCE</div>
 <div class="school"><i class="seal"></i><div><b>厦门大学</b>软件工程本科<div class="dates">2001.09 – 2005.07</div></div></div>
-<div class="school"><i class="seal dell">DELL</i><div><b>Dell Technologies</b>Principal Software Engineer<div class="dates">2018.01 – 2026.10</div></div></div>
+<div class="school"><i class="seal dell" aria-hidden="true"></i><div><b>Dell Technologies</b>Principal Software Engineer<div class="dates">2018.01 – 2026.10</div></div></div>
 <div class="school"><i class="seal umef"></i><div><b>Swiss UMEF</b>应用人工智能理学硕士<div class="dates">2024.12 – 2026.09</div></div></div>
 </aside>
 </div>
