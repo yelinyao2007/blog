@@ -4,35 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>企业 AI 治理：从试点走向规模化的管理框架 - Lynn's Lab</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --bg: #0a0a0f; --card: #12121a; --primary: #00f0ff; --text: #e0e0e0; --text-dim: #888; --code: #1a1a24; }
-        body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; padding: 40px 20px; }
-        .container { max-width: 800px; margin: 0 auto; }
-        .back { color: var(--primary); text-decoration: none; margin-bottom: 30px; display: inline-block; }
-        h1 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; line-height: 1.35; }
-        .date { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 30px; }
-        h2 { color: var(--primary); margin: 40px 0 20px; font-size: 1.4rem; border-left: 3px solid var(--primary); padding-left: 15px; }
-        h3 { color: var(--text); margin: 24px 0 10px; font-size: 1.05rem; }
-        p { margin-bottom: 15px; color: var(--text); }
-        ul, ol { margin: 15px 0 15px 20px; }
-        li { margin: 8px 0; }
-        .highlight { background: var(--card); border: 1px solid #222; border-radius: 8px; padding: 20px; margin: 20px 0; }
-        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-        th, td { border: 1px solid #333; padding: 12px; text-align: left; vertical-align: top; }
-        th { background: var(--card); color: var(--primary); }
-        a { color: var(--primary); }
-        strong { color: #ffffff; }
-        @media (max-width: 640px) {
-            body { padding: 28px 16px; }
-            h1 { font-size: 1.6rem; }
-            table { display: block; overflow-x: auto; white-space: nowrap; }
-        }
-    </style>
+<link rel="stylesheet" href="../site.css">
+<script src="../theme.js"></script>
 </head>
-<body>
-    <div class="container">
-        <a href="./" class="back">← 返回博客</a>
+<body id="top">
+<header><nav aria-label="主导航"><a href="../">Lynn Yao</a><a href="../">Home</a><a href="../projects.html">Projects</a><a href="../blog/" aria-current="page">Blog</a><a href="../#writing">Writing</a><button id="theme" aria-label="切换主题">☾</button></nav></header>
+<main class="inner reading">
+<a href="./" class="back">← 返回博客</a>
 
         <h1>企业 AI 治理：从试点走向规模化的管理框架</h1>
         <p class="date">2026-05-26</p>
@@ -47,13 +25,13 @@
 
         <h2>治理目标：管住风险，放大价值</h2>
         <p>好的 AI 治理需要同时回答两个问题：哪些事情不能做，哪些事情应该更快做。前者建立边界，后者形成规模化能力。</p>
-        <table>
+        <div class="table-wrap" tabindex="0"><table>
             <tr><th>治理目标</th><th>关键问题</th><th>典型产出</th></tr>
             <tr><td>安全合规</td><td>数据能否进入模型？输出能否用于决策？</td><td>数据分级、使用准入、审计记录</td></tr>
             <tr><td>质量可靠</td><td>模型是否稳定？幻觉和偏差如何处理？</td><td>评测集、人工复核、上线门禁</td></tr>
             <tr><td>成本可控</td><td>调用成本、算力成本和重复建设如何管理？</td><td>预算配额、模型路由、共享能力平台</td></tr>
             <tr><td>价值闭环</td><td>AI 是否真的提升业务指标？</td><td>ROI 看板、场景复盘、持续优化机制</td></tr>
-        </table>
+        </table></div>
 
         <h2>组织机制：谁来负责 AI</h2>
         <p>AI 治理不应该只落在技术团队，也不能完全交给法务或安全部门。更可行的方式是建立跨职能的 AI 治理委员会，并在业务线设置 AI Owner。</p>
@@ -67,12 +45,12 @@
 
         <h2>风险分级：不是所有 AI 场景都一样</h2>
         <p>企业应按风险等级管理 AI 场景，而不是用一套流程覆盖所有需求。一个用于写会议纪要的助手，和一个影响授信、招聘、医疗建议或合同审批的系统，治理强度必须不同。</p>
-        <table>
+        <div class="table-wrap" tabindex="0"><table>
             <tr><th>风险等级</th><th>场景示例</th><th>治理要求</th></tr>
             <tr><td>低风险</td><td>文案润色、内部摘要、个人效率工具</td><td>基础数据规范、用户提示、日志留存</td></tr>
             <tr><td>中风险</td><td>客服建议、销售线索分析、知识库问答</td><td>评测集、人工确认、输出免责声明、权限控制</td></tr>
             <tr><td>高风险</td><td>信贷、招聘、合规判断、合同审批、医疗相关建议</td><td>严格准入、专家复核、可解释性、完整审计、定期再评估</td></tr>
-        </table>
+        </table></div>
 
         <h2>数据治理：先管输入，再谈智能</h2>
         <p>企业 AI 的底层质量取决于数据治理。数据不清楚、权限不清楚、来源不清楚，模型能力越强，风险扩散越快。</p>
@@ -106,13 +84,13 @@
 
         <h2>落地路线图：从制度到平台</h2>
         <p>AI 治理不能只写成制度文件。真正有效的治理需要嵌入研发、采购、数据、运维和业务流程。</p>
-        <table>
+        <div class="table-wrap" tabindex="0"><table>
             <tr><th>阶段</th><th>重点动作</th><th>衡量标准</th></tr>
             <tr><td>0-30 天</td><td>盘点 AI 工具和场景，建立红线规则与数据分级</td><td>知道谁在用、用什么、用了哪些数据</td></tr>
             <tr><td>30-90 天</td><td>建立场景分级、审批流程、模型目录和基础评测集</td><td>中高风险场景纳入准入管理</td></tr>
             <tr><td>90-180 天</td><td>建设统一网关、日志审计、成本看板和质量监控</td><td>关键应用可观测、可追溯、可回退</td></tr>
             <tr><td>180 天后</td><td>沉淀组件、提示词模板、行业评测集和复用平台</td><td>AI 能力从项目制走向平台化复用</td></tr>
-        </table>
+        </table></div>
 
         <h2>度量指标：治理也要看效果</h2>
         <p>AI 治理如果只看审批数量，很容易变成流程负担。更合理的指标应该同时覆盖风险、质量、效率和价值。</p>
@@ -136,9 +114,9 @@
         <p>企业 AI 治理的关键，是把不确定的智能能力放进确定的管理系统：数据有边界，模型可评测，应用有责任，过程可审计，结果能复盘。</p>
         <p>当治理体系成熟后，企业不只是“更安全地使用 AI”，还会形成更快的场景孵化能力、更低的重复建设成本，以及更稳定的业务创新节奏。</p>
 
-        <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #333; color: var(--text-dim); font-size: 0.9rem;">
+        <div class="tags">
             <p>Tags: AI 治理 · 企业架构 · 数据安全 · 大模型应用</p>
         </div>
-    </div>
-</body>
-</html>
+</main>
+<footer>© 2026 Lynn’s Lab<a href="mailto:yaoyelin2007@gmail.com">yaoyelin2007@gmail.com</a><a href="#top">↑</a></footer>
+</body></html>

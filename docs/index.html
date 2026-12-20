@@ -5,77 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lynn’s Lab · AI 应用与影像创作</title>
 <meta name="description" content="我是 Lynn。这里记录我在 AI 影像创作、机器人导航与日常应用中的实验，以及关于 AI 治理和软件交付的文章。">
-<style>
-*{box-sizing:border-box}
-:root{--ink:#202d38;--muted:#576983;--accent:#007c80;--bg:#fafaf8;--card:#fff;--line:#dce3e5;--tint:#e5f1f0;--warm:#faf3e9}
-:root.dark{--ink:#f1f5f5;--muted:#b5c4cf;--accent:#67dad2;--bg:#12191f;--card:#1b242d;--line:#354651;--tint:#163437;--warm:#322b29}
-body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}
-a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--accent)}
-nav,.actions,.school,.project,h2,.post,footer{display:flex;align-items:center}
-header{border-bottom:1px solid var(--line)}
-nav{height:54px;gap:36px;max-width:1300px;padding:0 3.5%;margin:auto;font-weight:600}
-nav a{border-bottom:2px solid transparent;line-height:30px}
-nav a:first-child{font:bold 17px Georgia;margin-right:32px}
-nav a:nth-child(2){border-color:var(--accent)}
-button{background:none;color:inherit;border:none;font-size:21px;cursor:pointer}
-main,footer{width:min(1040px,92%);margin:40px auto}
-.hero{display:grid;grid-template-columns:18.5% minmax(0,1fr) 29.7%;gap:3%;padding:clamp(24px,3.4vw,40px);border:1px solid var(--line);border-radius:30px;background:radial-gradient(ellipse 46% 110% at 10% 7%,var(--tint),transparent 78%),radial-gradient(ellipse 34% 75% at 94% 98%,var(--warm),transparent 86%),var(--card);box-shadow:0 22px 60px #243d4215;align-items:center}
-figure{margin:0;min-width:0}
-.photo{position:relative;width:92%;aspect-ratio: .79;margin:10px 0 22px;isolation:isolate}
-.photo:before,.photo img{position:absolute;inset:0;width:100%;height:100%;border-radius:22px}
-.photo:before{content:"";background:url(lynn.jpg) center 23%/cover;transform:translate(12%,-7%) rotate(5deg);z-index:-1}
-.photo .frame{position:absolute;inset:0;border-radius:22px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 16px 26px #1f333844}
-.frame img{width:186%;height:auto;transform:translate(-14%,-24%)}figcaption{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-figcaption b{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:4px}
-figcaption b:before{content:"";width:9px;height:9px;border-radius:50%;background:#30af88;box-shadow:0 0 0 4px #30af8822}
-.label{font:bold 13px/1.5 system-ui;color:var(--accent);letter-spacing:1.6px}
-h1{font:bold clamp(40px,4.6vw,52px)/1.13 Georgia;margin:8px 0 12px;letter-spacing:-1.4px}
-p{margin:0 0 15px}
-.detail{font-size:14px;color:var(--muted);line-height:1.8}
-.detail b{color:var(--accent);font-weight:600}
-.actions{gap:9px;margin-top:20px}
-.actions a{flex:1;border:1px solid var(--line);border-radius:30px;text-align:center;line-height:40px;font-size:13px;font-weight:650}
-.actions a:hover{border-color:var(--accent)}
-aside{padding:20px;border-radius:21px;border:1px solid #78bdbc66;background:linear-gradient(145deg,var(--tint),transparent);align-self:stretch;display:flex;flex-direction:column;gap:11px;justify-content:center}
-.school{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 62%,transparent);border-radius:15px;padding:12px;gap:12px;font-size:12px;line-height:1.5;color:var(--muted)}
-.school b{display:block;font-size:14px;color:var(--ink);line-height:1.35;margin-bottom:3px}
-.seal{width:44px;height:44px;border-radius:50%;background:white url(xmu.png) left center/auto 100% no-repeat;flex:none;border:3px solid white;box-shadow:0 0 0 1px #dbe3e5}
-.umef{background-image:url(umef.jpg)}
-.dell{background:white url(dell.svg) center/96% auto no-repeat}
-.dates,time{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
-.work{margin:52px 4% 0}
-h2{font: bold 28px Georgia;margin:42px 0 4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-h2 a,.project time,.post time{margin-left:auto}
-h2 a{font:14px system-ui;color:var(--accent)}
-.project,.post{gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
-.project svg{width:48px;color:var(--accent);flex:none}
-.project small{display:block;color:var(--muted);font-size:14px}
-time{white-space:nowrap;font-size:13px}
-footer{justify-content:space-between;color:var(--muted);font-size:13px}
-@media(max-width:1000px){aside{padding:12px}.school{padding:9px;gap:7px}.seal{width:36px;height:36px}.label{font-size:12px;letter-spacing:1px}.hero{grid-template-columns:18% minmax(0,1fr) 31%;gap:2.5%}}
-@media(max-width:860px){
-.hero{grid-template-columns:26% minmax(0,1fr);gap:24px}
-aside{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
-aside .label{grid-column:1/-1}
-.school{flex-direction:column;align-items:start}
-nav{gap:22px}nav a:first-child{margin-right:auto}
-}
-@media(max-width:590px){
-nav{gap:12px;font-size:12px;overflow:auto;padding:0 3%;white-space:nowrap}nav a:first-child{font-size:14px}button{padding:0}
-main{margin-top:18px}.hero{padding:18px;gap:18px 14px;border-radius:20px;grid-template-columns:33% minmax(0,1fr);align-items:start}
-.photo{margin:10px 0 13px}.photo .frame,.photo:before{border-radius:12px}
-figcaption b{font-size:11px}figcaption a{display:none}
-article{display:contents}.intro{grid-column:2;align-self:center}h1{font-size:30px;margin:5px 0}.intro p{font-size:13px;line-height:1.6;margin:0}
-.detail,.actions{grid-column:1/-1;margin:0}.detail{font-size:13px}
-.actions a{font-size:12px;line-height:34px}
-aside{grid-template-columns:1fr;padding:12px}.school{flex-direction:row;align-items:center;gap:12px}
-.work{margin:30px 2%}.project,.post{gap:8px}.project svg{width:35px}.project small{font-size:12px}.project time{display:none}
-h2{font-size:23px;margin-top:28px}.post{display:block}.post time{display:block}footer{font-size:11px}
-}
-</style>
+<link rel="stylesheet" href="./site.css">
+<script src="./theme.js"></script>
 </head>
 <body id="top">
-<header><nav><a href="#top">Lynn Yao</a><a href="#top">Home</a><a href="#projects">Projects</a><a href="blog/">Blog</a><a href="#writing">Writing</a><button aria-label="切换深浅主题" onclick="this.textContent=document.documentElement.classList.toggle('dark')?'☀':'☾'">☾</button></nav></header>
+<header><nav aria-label="主导航"><a href="./">Lynn Yao</a><a href="./" aria-current="page">Home</a><a href="./projects.html">Projects</a><a href="./blog/">Blog</a><a href="./#writing">Writing</a><button id="theme" aria-label="切换主题">☾</button></nav></header>
 <main>
 <div class="hero">
 <figure><div class="photo"><div class="frame"><img src="lynn.jpg" alt="Lynn 在富士山前"></div></div><figcaption><b>AI 工程与培训</b><a href="mailto:yaoyelin2007@gmail.com">yaoyelin2007@gmail.com</a></figcaption></figure>
