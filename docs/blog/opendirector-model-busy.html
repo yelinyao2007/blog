@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模型在忙，为什么助手让我检查登录？ - Lynn's Lab</title>
+    <meta name="description" content="删掉「模型繁忙」这条消息，助手给出的建议一字没变。我用三组对照实验和一段前端代码，追查用户为什么会被引去检查登录。">
+    <link rel="canonical" href="https://yelinyao2007.github.io/blog/blog/opendirector-model-busy.html">
+<link rel="stylesheet" href="../site.css">
+<script src="../theme.js"></script>
+<style>
+.reading h1,.reading h2{ text-wrap:balance }
+.reading code{font: .9em/1.65 Consolas,monospace}
+.reading p code{background:var(--tint);padding:.12em .32em;border-radius:4px}
+.reading table{min-width:0}
+.reading th,.reading td{width:50%;padding:10px clamp(7px,2vw,14px)}
+.reading details{margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.reading summary{cursor:pointer;color:var(--accent);font-weight:600}
+.reading details[open] summary{margin-bottom:14px}
+.reading details p:last-child{margin:0}
+.reading pre{overflow:auto;background:var(--bg);border-radius:8px;padding:14px;line-height:1.6}
+</style>
+</head>
+<body id="top">
+<header><nav aria-label="主导航"><a href="../">Lynn Yao</a><a href="../">Home</a><a href="../projects.html">Projects</a><a href="../blog/" aria-current="page">Blog</a><a href="../#writing">Writing</a><button id="theme" aria-label="切换主题">☾</button></nav></header>
+<main class="inner reading">
+<a href="./" class="back">← 返回博客</a>
+<h1>模型在忙，为什么助手让我检查登录？</h1>
+<p class="date"><time datetime="2026-12-27">2026-12-27</time> · <a href="https://github.com/ThinkFlowLab/OpenDirector/issues/1128">OpenDirector #1128</a></p>
+
+<p>我用 OpenDirector 做动态分镜预览，第九轮等了将近 49 秒，界面显示「已中断」。后端日志建议我检查 CLI 登录和配置。可我在 Codex 的原始记录里读到了另一条建议。</p>
+<blockquote class="highlight" lang="en"><p>Selected model is at capacity. Please try a different model.</p></blockquote>
+<p>如果界面直接显示这句，我会换个模型继续做分镜。照着日志走，我得先放下手头的活，查一遍账号。</p>
+<p>这条建议是在哪一步丢的？</p>
+
+<h2>删掉最有用的那条消息，再跑一次</h2>
+<p>我用模拟的命令行程序跑了三次。每次最后都让进程收到同样的终止信号 <code>SIGTERM</code>，只改它退出前说了什么。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="三组进程退出实验">
+<table>
+<thead><tr><th scope="col">退出前的输出</th><th scope="col">运行时提示（简写）</th></tr></thead>
+<tbody>
+<tr><td>模型繁忙，随后明确报告本轮失败</td><td>检查登录、模型或原始记录</td></tr>
+<tr><td>只报告模型繁忙</td><td>检查 CLI 登录和配置</td></tr>
+<tr><td>什么也没说</td><td>检查 CLI 登录和配置</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>我最在意的是后两行。</strong> 删掉唯一能帮我决定下一步的证据，系统给出的建议一字没变。</p>
+<p>看了<a href="https://github.com/ThinkFlowLab/OpenDirector/blob/05ec519e3cd1e787be7380d430a160e94159d7fb/packages/core/src/opendirector/agent/native.py#L237-L241">事件解析代码</a>，我才明白为什么不能一收到 <code>error</code> 就报失败。Codex 重连时也会发这种事件，后面仍有可能正常完成。容量提示虽然留在了原始记录里，等到<a href="https://github.com/ThinkFlowLab/OpenDirector/blob/05ec519e3cd1e787be7380d430a160e94159d7fb/packages/core/src/opendirector/agent/native.py#L460-L463">进程异常退出</a>时，生成报错的代码却没再用到它。</p>
+
+<h2>只改后端文案，用户看得到吗？</h2>
+<p>写这篇复盘时，我又把「所选模型繁忙，请换个模型或稍后重试」直接传给<a href="https://github.com/ThinkFlowLab/OpenDirector/blob/05ec519e3cd1e787be7380d430a160e94159d7fb/src/canvas/assistantFailure.ts#L6-L18">前端显示函数</a>。带着通用错误码 <code>agent_cli_exit</code>，它仍然让我检查登录。清空消息，结果相同。保留消息、去掉错误码，模型繁忙的提示才出现。</p>
+<p>原因是前端优先按错误码查<a href="https://github.com/ThinkFlowLab/OpenDirector/blob/05ec519e3cd1e787be7380d430a160e94159d7fb/src/i18n/messages/zh-CN/assistant.ts#L171-L172">固定译文</a>。如果验收只看后端返回的字符串，改动完全可能通过测试，用户却一个字的变化也看不到。</p>
+<details>
+<summary>复跑前端对照实验（无需调用模型）</summary>
+<p>在已安装依赖的 OpenDirector 版本 <a href="https://github.com/ThinkFlowLab/OpenDirector/tree/05ec519e3cd1e787be7380d430a160e94159d7fb">05ec519e</a> 根目录，将下面的代码保存为 <code>check-message.mjs</code>，用 Node.js 22.19.0 执行 <code>node --experimental-strip-types check-message.mjs</code>。</p>
+<pre tabindex="0" aria-label="前端对照实验代码"><code>import { assistantFailureText } from './src/canvas/assistantFailure.ts'
+import { assistant } from './src/i18n/messages/zh-CN/assistant.ts'
+
+const zh = key =&gt; assistant[key]
+const error = '所选模型繁忙，请换个模型或稍后重试。'
+for (const msg of [
+  { errorCode: 'agent_cli_exit', error },
+  { errorCode: 'agent_cli_exit', error: '' },
+  { error }
+]) {
+  console.log(assistantFailureText(msg, zh))
+}</code></pre>
+<p>前两次都输出检查登录与配置的提示，第三次才显示传入的消息。去掉错误码只是为了定位问题。</p>
+</details>
+
+<h2>我会怎么验收这类报错</h2>
+<p>我会把「这一轮结束了吗」和「现在有什么证据能指导用户」分开处理。重连时先记下线索，恢复成功就清掉。确认失败后，如果最新的有效证据指向模型容量不足，就用专门的错误码让界面提示换模型或稍后重试。如果只知道进程退出，就如实说本轮中断，留下可查的退出码。</p>
+<p>我复现了两条丢失提示的路径，但没能在同一次模拟中重现现场的两条事件和 <code>-15</code> 退出异常。我也不知道是谁终止了进程。要验证一条建议有没有误导人，可以先把这两个疑问留着。</p>
+<p>以后给这类功能写测试，我会保留一对用例。<strong>固定退出方式，只拿掉那条能改变用户选择的证据，再比较界面给出的建议。</strong> 在这个例子里，一边应该让我换个模型继续做分镜，另一边应该坦白告诉我，中断原因还不清楚。</p>
+
+<div class="tags"><p>OpenDirector · Codex · 错误处理 · 回归测试</p></div>
+</main>
+<footer>© 2026 Lynn’s Lab<a href="mailto:yaoyelin2007@gmail.com">yaoyelin2007@gmail.com</a><a href="#top">↑</a></footer>
+</body></html>
